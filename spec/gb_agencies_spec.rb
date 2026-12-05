@@ -9,7 +9,7 @@ RSpec.describe GbAgencies do
     expect(gba.standard_class("sector", "AQ", "guide")).to eq "PRC Production Safety Industry Standard"
     expect(gba.standard_class("local", "81", "guide")).to eq "Hong Kong Special Administrative Region Local Standard"
     expect(gba.standard_class("enterprise", "ZZZ", "guide")).to eq "My Org Enterprise Standard"
-    expect(gba.standard_class("social-group", "ZZZ", "guide")).to eq "Social Standard"
+    expect(gba.standard_class("group", "ZZZ", "guide")).to eq "Group Standard"
   end
 
   it "returns standard class in Chinese" do
@@ -20,7 +20,7 @@ RSpec.describe GbAgencies do
     expect(gba.standard_class("sector", "AQ", "guide")).to eq "PRC\u5B89\u5168\u751F\u4EA7Industry Standard"
     expect(gba.standard_class("local", "81", "guide")).to eq "\u9999\u6E2F\u7279\u522B\u884C\u653F\u533ALocal Standard"
     expect(gba.standard_class("enterprise", "ZZZ", "guide")).to eq "My OrgEnterprise Standard"
-    expect(gba.standard_class("social-group", "ZZZ", "guide")).to eq "Social Standard"
+    expect(gba.standard_class("group", "ZZZ", "guide")).to eq "Group Standard"
   end
 
   it "returns standard agency in English as single string" do
@@ -31,7 +31,7 @@ RSpec.describe GbAgencies do
     expect(gba.standard_agency1("sector", "AQ", "guide")).to eq "State Administration of Work Safety"
     expect(gba.standard_agency1("local", "81", "guide")).to eq "Hong Kong Special Administrative Region"
     expect(gba.standard_agency1("enterprise", "ZZZ", "guide")).to eq "My Org"
-    expect(gba.standard_agency1("social-group", "ZZZ", "guide")).to eq "My Org"
+    expect(gba.standard_agency1("group", "ZZZ", "guide")).to eq "My Org"
   end
 
   it "returns standard agency in Chinese as single string" do
@@ -42,7 +42,7 @@ RSpec.describe GbAgencies do
     expect(gba.standard_agency1("sector", "AQ", "guide")).to eq "\u56FD\u5BB6\u5B89\u5168\u751F\u4EA7\u7BA1\u7406\u5C40"
     expect(gba.standard_agency1("local", "81", "guide")).to eq "\u9999\u6E2F\u7279\u522B\u884C\u653F\u533A"
     expect(gba.standard_agency1("enterprise", "ZZZ", "guide")).to eq "My Org"
-    expect(gba.standard_agency1("social-group", "ZZZ", "guide")).to eq "My Org"
+    expect(gba.standard_agency1("group", "ZZZ", "guide")).to eq "My Org"
   end
 
   it "returns standard agency in English as string or array" do
@@ -53,7 +53,7 @@ RSpec.describe GbAgencies do
     expect(gba.standard_agency("sector", "AQ", "guide")).to eq "State Administration of Work Safety"
     expect(gba.standard_agency("local", "81", "guide")).to eq "Hong Kong Special Administrative Region"
     expect(gba.standard_agency("enterprise", "ZZZ", "guide")).to eq "My Org"
-    expect(gba.standard_agency("social-group", "ZZZ", "guide")).to eq "My Org"
+    expect(gba.standard_agency("group", "ZZZ", "guide")).to eq "My Org"
   end
 
   it "returns standard agency in Chinese as string or array" do
@@ -64,20 +64,20 @@ RSpec.describe GbAgencies do
     expect(gba.standard_agency("sector", "AQ", "guide")).to eq "\u56FD\u5BB6\u5B89\u5168\u751F\u4EA7\u7BA1\u7406\u5C40"
     expect(gba.standard_agency("local", "81", "guide")).to eq "\u9999\u6E2F\u7279\u522B\u884C\u653F\u533A"
     expect(gba.standard_agency("enterprise", "ZZZ", "guide")).to eq "My Org"
-    expect(gba.standard_agency("social-group", "ZZZ", "guide")).to eq "My Org"
+    expect(gba.standard_agency("group", "ZZZ", "guide")).to eq "My Org"
   end
 
   it "returns document identifier" do
     gba = GbAgencies::Agencies.new("en", LABELS, "My Org")
     expect(gba.docidentifier("local", "PREFIX", "guide", "2002", "123")).to eq "DBPREFIX/Z 123&mdash;2002"
-    expect(gba.docidentifier("social-group", "PREFIX", "guide", "2002", "123")).to eq "T/Z/PREFIX 123&mdash;2002"
+    expect(gba.docidentifier("group", "PREFIX", "guide", "2002", "123")).to eq "T/Z/PREFIX 123&mdash;2002"
     expect(gba.docidentifier("enterprise", "PREFIX", "guide", "2002", "123")).to eq "Q/Z/PREFIX 123&mdash;2002"
     expect(gba.docidentifier("sector", "PREFIX", "guide", "2002", "123")).to eq "PREFIX/Z&#x2002;123&mdash;2002"
     expect(gba.docidentifier("national", "PREFIX", "guide", "2002", "123")).to eq "PREFIX/Z&#x2002;123&mdash;2002"
     expect(gba.docidentifier("national", "PREFIX", "guide", nil, "123")).to eq "PREFIX/Z&#x2002;123"
     expect(gba.docidentifier(nil, "PREFIX", "guide", nil, "123")).to eq "123"
     expect(gba.docidentifier("national", "PREFIX", "guide", nil, "/123")).to eq "PREFIX/Z/123"
-    expect(gba.docidentifier("social-group", "PREFIX", "guide", nil, "/123")).to eq "T/Z/PREFIX/123"
+    expect(gba.docidentifier("group", "PREFIX", "guide", nil, "/123")).to eq "T/Z/PREFIX/123"
   end
 
   it "validates prefixes" do

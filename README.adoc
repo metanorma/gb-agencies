@@ -15,15 +15,15 @@ LABELS = { "PRC" => "PRC", # People's Republic of China
            "industry_standard" => "Industry Standard",
            "local_standard" => "Local Standard",
            "enterprise_standard" => "Enterprise Standard",
-           "social_standard" => "Social Standard" }
+           "group_standard" => "Group Standard" }
 
 # language (only "en", "zh" defined)
 # LABELS: hash of localised labels
-# issuer: name of organisation issuing the standard (only used for enterprise and social-group standards;
+# issuer: name of organisation issuing the standard (only used for enterprise and group standards;
 #          this gem provides lookup for local, sector, and national agency names)
 gba = GbAgencies::Agencies.new("en", LABELS, "My Org")
 
-# scope: "national", "sector", "local", "enterprise", "social-group"
+# scope: "national", "sector", "local", "enterprise", "group"
 # prefix: the prefix of the standard
 # mandate: "mandatory", "recommended", "guide"
 gba.standard_class("national", "GB", "mandatory")
@@ -32,7 +32,7 @@ gba.standard_class("national", "GB", "mandatory")
 gba.standard_class("local", "81", "guide")
 => "Hong Kong Special Administrative Region Local Standard"
 
-# scope: "national", "sector", "local", "enterprise", "social-group"
+# scope: "national", "sector", "local", "enterprise", "group"
 # prefix: the prefix of the standard
 # mandate: "mandatory", "recommended", "guide"
 gba.standard_agency("national", "GB", "mandatory")
@@ -45,20 +45,20 @@ GbAgencies::Agencies.new("zh", LABELS, "My Org").standard_agency1("national", "G
 GbAgencies::Agencies.new("zh", LABELS, "My Org").standard_agency("national", "GB", "mandatory")
 => "["中华人民共和国国家质量监督检验检疫总局 中国国家标准化管理委员会"]
 
-# scope: "national", "sector", "local", "enterprise", "social-group"
+# scope: "national", "sector", "local", "enterprise", "group"
 # prefix: the prefix of the standard
 # mandate: "mandatory", "recommended", "guide"
 # year: year of publication
 # nunumber: the number of the standard
-gba.docidentifier("social-group", "PREFIX", "guide", "2002", "123")
+gba.docidentifier("group", "PREFIX", "guide", "2002", "123")
 => "T/Z/PREFIX 123&mdash;2002"
 
-# scope: "national", "sector", "local", "enterprise", "social-group"
+# scope: "national", "sector", "local", "enterprise", "group"
 # prefix: the prefix of the standard
 gba.gbtype_validate("national", "GB")
 => true
 
-# scope: "national", "sector", "local", "enterprise", "social-group"
+# scope: "national", "sector", "local", "enterprise", "group"
 # prefix: the prefix of the standard
 gba.gbtype_validate("national", "ZZ")
 ZZ is not a recognised national prefix

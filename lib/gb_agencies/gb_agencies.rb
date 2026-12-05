@@ -4,7 +4,7 @@ module GbAgencies
       @lang = lang
       @labels = labels || { "PRC" => "", "industry_standard" => "",
                             "local_standard" => "", "enterprise_standard" => "",
-                            "social_standard" => "" }
+                            "group_standard" => "" }
       @issuer = issuer || "(not supplied)"
     end
 
@@ -278,7 +278,7 @@ module GbAgencies
         when "enterprise" 
           #issuer = get_metadata[:issuer]
           "#{@issuer}#{spc}#{@labels["enterprise_standard"]}"
-        when "social-group" then @labels["social_standard"]
+        when "group" then @labels["group_standard"]
         when "professional" then "PROFESSIONAL STANDARD" # TODO
         end
     end
@@ -295,7 +295,7 @@ module GbAgencies
         SECTOR&.dig(@lang, prefix.to_sym, :admin) || nil
       when "local"
         LOCAL&.dig(@lang, prefix.to_sym) || nil 
-      when "enterprise", "social-group"
+      when "enterprise", "group"
         @issuer || nil
       when "professional" then "PROFESSIONAL STANDARD" # TODO
       end
@@ -311,7 +311,7 @@ module GbAgencies
         SECTOR&.dig(@lang, prefix.to_sym, :admin) || nil
       when "local"
         "#{LOCAL&.dig(@lang, prefix.to_sym) || 'XXXX'}#{@labels["local_issuer"]}" 
-      when "enterprise", "social-group"
+      when "enterprise", "group"
         @issuer || nil
       when "professional" then "PROFESSIONAL STANDARD" # TODO
       end
@@ -319,7 +319,7 @@ module GbAgencies
 
     SCOPEPFX = {
       :local => "DB",
-      "social-group".to_sym => "T",
+      group: "T",
       :enterprise => "Q",
     }.freeze
 
@@ -331,7 +331,7 @@ module GbAgencies
            when "local"
              "#{SCOPEPFX[scope.to_sym]}#{mandate_suffix(prefix, mandate)}/"\
                "#{docnum}".gsub(%r{/([TZ])/}, "/\\1 ")
-           when "social-group", "enterprise"
+           when "group", "enterprise"
              "#{mandate_suffix(SCOPEPFX[scope.to_sym], mandate)}/"\
                "#{prefix}#{initslash ? "" : " "}#{docnum}"
            else
