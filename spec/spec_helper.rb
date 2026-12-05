@@ -19,4 +19,4 @@ LABELS = { "PRC" => "PRC",
            "industry_standard" => "Industry Standard",
            "local_standard" => "Local Standard",
            "enterprise_standard" => "Enterprise Standard",
-           "social_standard" => "Social Standard" }
+           "group_standard" => "Group Standard" }
