@@ -70,14 +70,15 @@ RSpec.describe GbAgencies do
   it "returns document identifier" do
     gba = GbAgencies::Agencies.new("en", LABELS, "My Org")
     expect(gba.docidentifier("local", "PREFIX", "guide", "2002", "123")).to eq "DBPREFIX/Z 123&mdash;2002"
-    expect(gba.docidentifier("group", "PREFIX", "guide", "2002", "123")).to eq "T/Z/PREFIX 123&mdash;2002"
-    expect(gba.docidentifier("enterprise", "PREFIX", "guide", "2002", "123")).to eq "Q/Z/PREFIX 123&mdash;2002"
+    expect(gba.docidentifier("group", "PREFIX", "guide", "2002", "123")).to eq "T/PREFIX 123&mdash;2002"
+    expect(gba.docidentifier("enterprise", "PREFIX", "guide", "2002", "123")).to eq "Q/PREFIX 123&mdash;2002"
+    expect(gba.docidentifier("group", "ABC", "recommended", nil, "80021.1")).to eq "T/ABC 80021.1"
     expect(gba.docidentifier("sector", "PREFIX", "guide", "2002", "123")).to eq "PREFIX/Z&#x2002;123&mdash;2002"
     expect(gba.docidentifier("national", "PREFIX", "guide", "2002", "123")).to eq "PREFIX/Z&#x2002;123&mdash;2002"
     expect(gba.docidentifier("national", "PREFIX", "guide", nil, "123")).to eq "PREFIX/Z&#x2002;123"
     expect(gba.docidentifier(nil, "PREFIX", "guide", nil, "123")).to eq "123"
     expect(gba.docidentifier("national", "PREFIX", "guide", nil, "/123")).to eq "PREFIX/Z/123"
-    expect(gba.docidentifier("group", "PREFIX", "guide", nil, "/123")).to eq "T/Z/PREFIX/123"
+    expect(gba.docidentifier("group", "PREFIX", "guide", nil, "/123")).to eq "T/PREFIX/123"
   end
 
   it "validates prefixes" do
