@@ -332,7 +332,7 @@ module GbAgencies
              "#{SCOPEPFX[scope.to_sym]}#{mandate_suffix(prefix, mandate)}/"\
                "#{docnum}".gsub(%r{/([TZ])/}, "/\\1 ")
            when "group", "enterprise"
-             "#{mandate_suffix(SCOPEPFX[scope.to_sym], mandate)}/"\
+             "#{SCOPEPFX[scope.to_sym]}/"\
                "#{prefix}#{initslash ? "" : " "}#{docnum}"
            else
              "#{mandate_suffix(prefix, mandate)}#{initslash ? "" : "&#x2002;"}#{docnum}"
