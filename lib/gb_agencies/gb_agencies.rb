@@ -270,7 +270,7 @@ module GbAgencies
       when "national"
         NATIONAL&.dig(@lang, gb_mandate_suffix(prefix, mandate).to_sym,
                       :name) || "XXXX"
-      when "sector"        
+      when "sector", "professional"
         "#{@labels["PRC"]}#{spc}#{SECTOR&.dig(@lang, prefix.to_sym, 
         :industry) || 'XXXX'}#{spc}#{@labels["industry_standard"]}"
       when "local"
@@ -279,7 +279,6 @@ module GbAgencies
           #issuer = get_metadata[:issuer]
           "#{@issuer}#{spc}#{@labels["enterprise_standard"]}"
         when "group" then @labels["group_standard"]
-        when "professional" then "PROFESSIONAL STANDARD" # TODO
         end
     end
 
@@ -291,13 +290,12 @@ module GbAgencies
                             :admin) || nil
         ret = ret.join(" ") if ret && ret.is_a?(Array)
         ret
-      when "sector"
+      when "sector", "professional"
         SECTOR&.dig(@lang, prefix.to_sym, :admin) || nil
       when "local"
         LOCAL&.dig(@lang, prefix.to_sym) || nil 
       when "enterprise", "group"
         @issuer || nil
-      when "professional" then "PROFESSIONAL STANDARD" # TODO
       end
     end
 
@@ -307,13 +305,12 @@ module GbAgencies
       when "national"
         NATIONAL&.dig(@lang, gb_mandate_suffix(prefix, mandate).to_sym,
                       :admin) || nil
-      when "sector"
+      when "sector", "professional"
         SECTOR&.dig(@lang, prefix.to_sym, :admin) || nil
       when "local"
         "#{LOCAL&.dig(@lang, prefix.to_sym) || 'XXXX'}#{@labels["local_issuer"]}" 
       when "enterprise", "group"
         @issuer || nil
-      when "professional" then "PROFESSIONAL STANDARD" # TODO
       end
     end
 
