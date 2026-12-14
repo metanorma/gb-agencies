@@ -1,6 +1,41 @@
 require "spec_helper"
 
 RSpec.describe GbAgencies do
+  mandates = %w[mandatory recommended guide]
+  {
+    "zh" => {
+      labels: { "PRC" => "中华人民共和国", "industry_standard" => "行业标准" },
+      prefixes: {
+        "AQ" => ["中华人民共和国安全生产行业标准", "应急管理部"],
+        "BB" => ["中华人民共和国包装行业标准", "工业和信息化部"],
+        "ZZ" => ["中华人民共和国XXXX行业标准", nil],
+      },
+    },
+    "en" => {
+      labels: LABELS,
+      prefixes: {
+        "AQ" => ["PRC Production Safety Industry Standard",
+                 "Ministry of Emergency Management"],
+        "BB" => ["PRC Packaging Industry Standard",
+                 "Ministry of Industry and Information Technology"],
+        "ZZ" => ["PRC XXXX Industry Standard", nil],
+      },
+    },
+  }.each do |language, data|
+    data.fetch(:prefixes).each do |prefix, (standard_class, agency)|
+      mandates.each do |mandate|
+        it "resolves professional #{prefix} #{mandate} in #{language}",
+           :aggregate_failures do
+          gba = GbAgencies::Agencies.new(language, data.fetch(:labels))
+          args = ["professional", prefix, mandate]
+          expect(gba.standard_class(*args)).to eq standard_class
+          expect(gba.standard_agency(*args)).to eq agency
+          expect(gba.standard_agency1(*args)).to eq agency
+        end
+      end
+    end
+  end
+
   it "returns standard class in English" do
     gba = GbAgencies::Agencies.new("en", LABELS, "My Org")
     expect(gba.standard_class("national", "GB", "mandatory")).to eq "National standard"
