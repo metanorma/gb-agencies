@@ -1,6 +1,41 @@
 require "spec_helper"
 
 RSpec.describe GbAgencies do
+  guidance_mandates = %w[guide guidelines]
+  {
+    "zh" => "中华人民共和国国家标准化指导性技术文件",
+    "en" => "Standardized guidelines",
+  }.each do |language, title|
+    guidance_mandates.each do |mandate|
+      it "returns the national #{mandate} title in #{language}" do
+        gba = GbAgencies::Agencies.new(language)
+        expect(gba.standard_class("national", "GB", mandate)).to eq title
+      end
+
+      it "returns the national #{mandate} agency in #{language}" do
+        gba = GbAgencies::Agencies.new(language)
+        expect(gba.standard_agency("national", "GB", mandate)).to eq(
+          gba.standard_agency("national", "GB/Z", nil),
+        )
+      end
+
+      it "returns the national #{mandate} agency string in #{language}" do
+        gba = GbAgencies::Agencies.new(language)
+        expect(gba.standard_agency1("national", "GB", mandate)).to eq(
+          gba.standard_agency1("national", "GB/Z", nil),
+        )
+      end
+
+      it "returns a GB/Z identifier for #{mandate} in #{language}" do
+        gba = GbAgencies::Agencies.new(language)
+        expect(gba.docidentifier("national", "GB", mandate, "2025",
+                                 "123")).to eq(
+                                   "GB/Z&#x2002;123&mdash;2025",
+                                 )
+      end
+    end
+  end
+
   mandates = %w[mandatory recommended guide]
   {
     "zh" => {
