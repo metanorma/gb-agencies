@@ -253,14 +253,14 @@ module GbAgencies
     def gb_mandate_suffix(prefix, mandate)
       if prefix == "GB"
         prefix += "/T" if mandate == "recommended"
-        prefix += "/Z" if mandate == "guide"
+        prefix += "/Z" if %w[guide guidelines].include?(mandate)
       end
       prefix
     end
 
     def mandate_suffix(prefix, mandate)
       prefix += "/T" if mandate == "recommended"
-      prefix += "/Z" if mandate == "guide"
+      prefix += "/Z" if %w[guide guidelines].include?(mandate)
       prefix
     end
 
