@@ -8,7 +8,15 @@ module GbAgencies
       @issuer = issuer || "(not supplied)"
     end
 
-    SECTOR = { "zh" => {
+    # Deep-freeze +table+ and mark it shareable: metanorma compiles
+    # documents in non-main Ractors (fractor worker pool), and a non-main
+    # Ractor can only read a constant whose value is shareable.
+    def self.shareable_table(table)
+      defined?(::Ractor) ? ::Ractor.make_shareable(table) : table.freeze
+    end
+    private_class_method :shareable_table
+
+    SECTOR = shareable_table({ "zh" => {
       AQ: { industry: "安全生产", admin: "应急管理部" },
       BB: { industry: "包装", admin: "工业和信息化部" },
       CB: { industry: "船舶", admin: "国防科学工业委员会" },
@@ -140,9 +148,9 @@ module GbAgencies
       YZ: { industry: "Postal", admin: "State Post Bureau" },
       ZY: { industry: "Chinese Medicine", admin: "National Administration of Traditional Chinese Medicine" },
     }
-    }.freeze
+    })
 
-    NATIONAL = {
+    NATIONAL = shareable_table({
       "zh" => {
         GB: { name: "中华人民共和国国家标准",
               admin: ["中华人民共和国国家质量监督检验检疫总局", "中国国家标准化管理委员会"] },
@@ -173,9 +181,9 @@ module GbAgencies
                                   JJF: { name: "National calibration specifications", admin: "General Administration of Quality Supervision, Inspection and Quarantine" },
                                   JJG: { name: "National calibration verification regulations", admin: "General Administration of Quality Supervision, Inspection and Quarantine" },
       }
-    }.freeze
+    })
 
-    LOCAL = {
+    LOCAL = shareable_table({
       "zh" => {
         "11": "北京市",
         "12": "天津市",
@@ -248,7 +256,7 @@ module GbAgencies
         "81": "Hong Kong Special Administrative Region",
         "82": "Macao Special Administrative Region",
       }
-    }.freeze
+    })
 
     def gb_mandate_suffix(prefix, mandate)
       if prefix == "GB"
@@ -314,11 +322,11 @@ module GbAgencies
       end
     end
 
-    SCOPEPFX = {
+    SCOPEPFX = shareable_table({
       :local => "DB",
       group: "T",
       :enterprise => "Q",
-    }.freeze
+    })
 
     def docidentifier(scope, prefix, mandate, docyear, docnum)
       initslash = %r{^/}.match(docnum)
