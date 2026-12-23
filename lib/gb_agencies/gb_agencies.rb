@@ -351,5 +351,23 @@ module GbAgencies
           warn("GB: #{prefix} is not a recognised local prefix")
       end
     end
+
+    RACTOR_TABLES = [SECTOR, NATIONAL, LOCAL, SCOPEPFX].freeze
+    private_constant :RACTOR_TABLES
+
+    # Deep-freeze the read-only lookup tables and make them shareable with
+    # non-main Ractors (gb-agencies#35). Idempotent; called at load time and
+    # through GbAgencies.publish_ractor_state!.
+    def self.share_ractor_tables!
+      return true unless defined?(Ractor)
+
+      RACTOR_TABLES.each { |table| Ractor.make_shareable(table) }
+      RACTOR_TABLES.all? { |table| Ractor.shareable?(table) } ||
+        raise("GbAgencies lookup tables are not Ractor-shareable")
+    end
   end
 end
+
+# The lookup tables are read-only and loaded once: freeze them deeply at
+# load time so non-main Ractors can read them (gb-agencies#35).
+GbAgencies::Agencies.share_ractor_tables!
